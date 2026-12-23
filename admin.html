@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07121b" />
+    <title>Administração | Coral</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/index.css?v=unified-desktop-logo" />
+    <link rel="stylesheet" href="/admin.css" />
+    <script>
+      window.PORTFOLIO_API_URL = window.PORTFOLIO_API_URL || "http://127.0.0.1:8000";
+    </script>
+    <script src="/admin.js?v=20261008-2" defer></script>
+  </head>
+  <body class="admin-page">
+    <header class="site-header">
+      <a class="brand" href="/index.html" aria-label="Coral, voltar ao início">
+        <img class="brand-logo" src="/src/assets/coral-logo.png" alt="Coral" />
+      </a>
+      
+    </header>
+
+    <nav class="side-menu" aria-label="Navegação principal">
+      <p class="eyebrow">Homepage</p>
+      <a href="/services.html">Services <small>01</small></a>
+      <a href="/about.html">ABout  <small>02</small></a>
+      <a href="#servicos">The book on the table <small>03</small></a>
+      <a href="/blog/">Blog <small>04</small></a>
+      <a href="./admin.html">Administração <small>06</small></a>
+    </nav>
+
+    <main class="admin-main">
+      
+
+      <section class="admin-login-panel admin-panel" id="login-panel" aria-labelledby="login-heading">
+        <div class="admin-panel-heading">
+          <div>
+            <p class="eyebrow">ÁREA RESTRITA</p>
+            <h2 id="login-heading">Entrar no painel</h2>
+          </div>
+        </div>
+        <form id="login-form" class="admin-form">
+          <label>
+            Usuário
+            <input id="login-username" name="username" autocomplete="username" required />
+          </label>
+          <label>
+            Senha
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="admin-button admin-button-primary" type="submit">Entrar <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="admin-message" id="login-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="admin-dashboard" id="dashboard" hidden>
+        <div class="admin-toolbar">
+          <div>
+           
+          </div>
+          <div class="admin-toolbar-actions">
+            <button class="admin-button admin-button-primary" id="new-post-button" type="button">
+              <span aria-hidden="true">＋</span> Nova publicação
+            </button>
+            <button class="admin-button admin-button-quiet" id="logout-button" type="button">Sair</button>
+          </div>
+        </div>
+
+        <p class="admin-message" id="dashboard-message" role="status" aria-live="polite"></p>
+
+        <div class="admin-workspace">
+          <aside class="admin-posts-panel admin-panel" aria-label="Lista de publicações">
+            <div class="admin-list-heading">
+              <h3>Suas histórias</h3>
+              <span id="post-count">0</span>
+            </div>
+            <div class="admin-post-list" id="post-list"></div>
+            <p class="admin-empty-list" id="empty-post-list" hidden>Nenhuma publicação ainda. Vamos criar a primeira?</p>
+            <button class="admin-button admin-button-quiet admin-posts-more" id="show-all-posts-button" type="button" hidden>
+              Ver mais
+            </button>
+          </aside>
+
+          <section class="admin-editor-panel admin-panel" aria-labelledby="editor-heading">
+            <form id="post-form" class="admin-form">
+              <div class="admin-editor-heading">
+                <div>
+                  <p class="eyebrow" id="editor-eyebrow">NOVA HISTÓRIA</p>
+                  <h3 id="editor-heading">Escreva uma publicação</h3>
+                </div>
+                <span class="admin-draft-badge" id="editor-status">RASCUNHO</span>
+              </div>
+              <label>
+                Título
+                <input id="post-title" maxlength="200" required placeholder="Um título que dá vontade de ler" />
+              </label>
+              <label>
+                Endereço (slug)
+                <input id="post-slug" maxlength="220" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" required placeholder="meu-primeiro-post" />
+                <small>Use letras minúsculas, números e hífens.</small>
+              </label>
+              <label>
+                Resumo
+                <textarea id="post-excerpt" maxlength="500" rows="3" placeholder="Conte em poucas palavras sobre o que é esta publicação."></textarea>
+              </label>
+
+              <div class="admin-blocks-heading">
+                <div>
+                  <p class="eyebrow">COMPOSIÇÃO</p>
+                  <h3>Blocos de conteúdo</h3>
+                </div>
+                <span class="admin-block-hint">Use as setas para ordenar</span>
+              </div>
+              <div class="admin-block-list" id="block-list"></div>
+              <div class="admin-add-blocks" aria-label="Adicionar bloco">
+                <button class="admin-add-block" data-add-block="text" type="button"><span>＋</span> Texto</button>
+                <button class="admin-add-block" data-add-block="heading" type="button"><span>＋</span> Título</button>
+                <button class="admin-add-block" data-add-block="image" type="button"><span>＋</span> Imagem</button>
+                <button class="admin-add-block" data-add-block="quote" type="button"><span>＋</span> Citação</button>
+              </div>
+
+              <div class="admin-editor-actions">
+                <button class="admin-button admin-button-primary" id="save-post-button" type="submit">Salvar rascunho</button>
+                <button class="admin-button admin-button-outline" id="publish-post-button" type="button" disabled>Publicar</button>
+                <button class="admin-button admin-button-quiet" id="archive-post-button" type="button" hidden>Arquivar</button>
+                <button class="admin-button admin-button-danger" id="delete-post-button" type="button" hidden>Excluir</button>
+              </div>
+              <p class="admin-message" id="editor-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="admin-preview-panel admin-panel" aria-labelledby="preview-heading">
+            <div class="admin-preview-toolbar">
+            </div>
+            <div class="admin-preview-stage" id="preview-stage" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="admin-posts-dialog" id="all-posts-dialog" aria-labelledby="all-posts-heading">
+      <section class="admin-posts-dialog-content">
+        <div class="admin-posts-dialog-heading">
+          <div>
+            <p class="eyebrow">ARQUIVO DE HISTÓRIAS</p>
+            <h2 id="all-posts-heading">Todas as publicações</h2>
+          </div>
+          <button class="admin-icon-button" id="close-all-posts-button" type="button" aria-label="Fechar lista de publicações">×</button>
+        </div>
+        <div class="admin-post-list admin-posts-dialog-list" id="all-post-list"></div>
+      </section>
+    </dialog>
+
+  </body>
+</html>

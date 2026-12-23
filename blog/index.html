@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07121b" />
+    <title>Blog | Coral</title>
+    <meta name="description" content="Ideias, momentos e histórias compartilhadas por aqui." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Giga:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/index.css?v=unified-desktop-logo" />
+    <link rel="icon" href="/src/assets/coral.png" />
+    <script>
+      window.PORTFOLIO_API_URL = window.PORTFOLIO_API_URL || "http://127.0.0.1:8000";
+    </script>
+    <script src="/public-blog.js?v=blog-cover-background" defer></script>
+  </head>
+  <body class="blog-page">
+
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" />
+
+     <header class="site-header">
+      <a class="brand" href="/index.html" aria-label="Coral, voltar ao início">
+        <img class="brand-logo" src="../src/assets/coral-logo.png" alt="Coral" />
+      </a>
+      <label class="menu-button" for="menu-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </label>
+    </header>
+
+    <nav class="side-menu" aria-label="Navegação principal">
+      <label class="menu-close" for="menu-toggle" aria-label="Fechar menu">
+        <span></span><span></span>
+      </label>
+      <a href="/index.html"  rel="noopener noreferrer">Home </a>
+      <a href="/about.html">About Us </a>
+      <a href="/blog">Blog </a>
+      <a href="/services.html">Services </a>
+      <a href="/admin.html">Administração </a>
+      <div class="menu-socials" aria-label="Redes sociais e contato">
+        <div class="menu-social-links">
+          <a href="https://instagram.com/corall.studio" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle class="social-icon-dot" cx="18" cy="6" r="1" /></svg>
+          </a>
+          <a href="https://www.tiktok.com/@corall.studio" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.4 1.7 3.8 4.4 4v4.1a10 10 0 0 1-4.4-1.3v6.5a6.1 6.1 0 1 1-6.1-6.1c.4 0 .8 0 1.2.1v4.2a2.1 2.1 0 1 0 .9 1.8V3h4Z" /></svg>
+          </a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;to=corall.studiio%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Enviar e-mail pelo Gmail" title="Gmail">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Zm2 .1v.2l7 5.1 7-5.1v-.2a.5.5 0 0 0-.5-.5h-13a.5.5 0 0 0-.5.5Zm14 2.7-6.4 4.7a1 1 0 0 1-1.2 0L5 9.3v8.2a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5V9.3Z" /></svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+    <label class="menu-backdrop" for="menu-toggle" aria-label="Fechar menu"></label>
+
+    <main>
+      <section class="blog-section" id="blog">
+        <div class="blog-content">
+          <h1>Blog</h1>
+          <p class="blog-feedback" id="blog-feedback" role="status">Carregando publicações...</p>
+          <div class="blog-grid" id="blog-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="blog-dialog" id="blog-dialog" aria-labelledby="blog-dialog-title">
+      <article class="blog-article">
+        <button class="blog-dialog-close" id="blog-dialog-close" type="button" aria-label="Fechar publicação">×</button>
+        <div class="blog-article-byline">
+          <img src="/src/assets/coral-logo.png" alt="" />
+          <p><strong>Coral</strong><span id="blog-dialog-meta"></span></p>
+        </div>
+        <h2 id="blog-dialog-title"></h2>
+        <p class="blog-article-updated" id="blog-dialog-updated"></p>
+        <p class="blog-dialog-excerpt" id="blog-dialog-excerpt"></p>
+        <div class="blog-article-content" id="blog-article-content"></div>
+      </article>
+    </dialog>
+  </body>
+</html>

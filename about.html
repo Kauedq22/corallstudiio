@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07121b" />
+    <title>Sobre nós | Coral</title>
+    <meta
+      name="description"
+      content="Conheça as criadoras e a história da Coral Studio."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Giga:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/index.css?v=unified-desktop-logo" />
+  </head>
+  <body class="about-page">
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" />
+
+    <header class="site-header">
+      <a class="brand" href="/index.html" aria-label="Coral, voltar ao início">
+        <img class="brand-logo" src="./src/assets/coral-logo.png" alt="Coral" />
+      </a>
+      <label class="menu-button" for="menu-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </label>
+    </header>
+
+    <nav class="side-menu" aria-label="Navegação principal">
+      <label class="menu-close" for="menu-toggle" aria-label="Fechar menu">
+        <span></span><span></span>
+      </label>
+      <a href="/index.html">Home</a>
+      <a href="#sobre" aria-current="page">About Us</a>
+      <a href="/blog/">Blog</a>
+      <a href="/services.html">Services</a>
+      <a href="./admin.html">Administração</a>
+      <div class="menu-socials" aria-label="Redes sociais e contato">
+        <div class="menu-social-links">
+          <a href="https://instagram.com/corall.studio" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle class="social-icon-dot" cx="18" cy="6" r="1" /></svg>
+          </a>
+          <a href="https://www.tiktok.com/@corall.studio" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.4 1.7 3.8 4.4 4v4.1a10 10 0 0 1-4.4-1.3v6.5a6.1 6.1 0 1 1-6.1-6.1c.4 0 .8 0 1.2.1v4.2a2.1 2.1 0 1 0 .9 1.8V3h4Z" /></svg>
+          </a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;to=corall.studiio%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Enviar e-mail pelo Gmail" title="Gmail">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Zm2 .1v.2l7 5.1 7-5.1v-.2a.5.5 0 0 0-.5-.5h-13a.5.5 0 0 0-.5.5Zm14 2.7-6.4 4.7a1 1 0 0 1-1.2 0L5 9.3v8.2a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5V9.3Z" /></svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+    <label class="menu-backdrop" for="menu-toggle" aria-label="Fechar menu"></label>
+
+    <main>
+      <section class="about-section" id="sobre" aria-labelledby="about-heading">
+        <div class="about-content">
+          <h1 id="about-heading">ABOUT US</h1>
+
+          <div class="about-cards" aria-label="Conheça o Coral">
+            <button
+              class="about-card"
+              type="button"
+              data-about-title="Francisca Costa"
+              data-about-copy="Hi, my name is Francisca Costa, I’m 20 years old and I started creating content with a podcast, which is where I realised that creating was something I wanted to do. I interned at a communication agency, which gave me a solid foundation in content creation and social media management, and now I work as a freelancer."
+              aria-haspopup="dialog"
+              aria-controls="about-dialog"
+            >
+              <img src="./src/assets/vida.jpeg" alt="Pranchas de surf alinhadas na praia" />
+              <span class="about-card-caption">
+                <strong>Francisca C.</strong>
+                <small>about me...</small>
+              </span>
+              <span class="about-card-hint" aria-hidden="true">Ver detalhes ↗</span>
+            </button>
+
+            <button
+              class="about-card"
+              type="button"
+              data-about-title="Francisca Gil"
+              data-about-copy="Hey there, my name is Francisca Gil!
+I’m 21 years old and I have always loved creating content, photography and writting.
+I’m a surf lover and I love creating content about it, the lifestyle and the community around it.
+I interned in national TV in the sports field where I developed my writing and interviewing skills and now I’m a freelancer."
+              aria-haspopup="dialog"
+              aria-controls="about-dialog"
+            >
+              <img src="./src/assets/fGil.jpeg" alt="Surfistas no mar ao pôr do sol" />
+              <span class="about-card-caption">
+                <strong>Francisca G.</strong>
+                <small>about me...</small>
+              </span>
+              <span class="about-card-hint" aria-hidden="true">Ver detalhes ↗</span>
+            </button>
+          </div>
+
+          <div class="about-info-panel" id="about-info-panel" aria-live="polite">
+
+            <p id="about-info-copy">Coral Studio was born from the meeting of two passions: communication and the ocean.We are two creators, Francisca Costa and Francisca Gil, both with degrees in Communication Sciences and a deep connection to coastal life, surfing, lifestyle and the community that finds inspiration in the sea.We are passionate about content creation, storytelling and the power of stories to bring people together. Through communication, we aim to give a voice to the experiences, places and people that are part of this ocean-connected world. Coral Studio was born from the desire to bring together creativity, communication and our love for the sea, creating authentic content that reflects the essence of this lifestyle.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-dialog-title">
+      <article class="about-dialog-content">
+        <button class="about-dialog-close" id="about-dialog-close" type="button" aria-label="Fechar informações">×</button>
+        <h2 id="about-dialog-title"></h2>
+        <p id="about-dialog-copy"></p>
+      </article>
+    </dialog>
+
+    <script src="./src/about.js" defer></script>
+  </body>
+</html>
