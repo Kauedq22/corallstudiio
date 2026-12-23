@@ -12,7 +12,11 @@
     <link rel="stylesheet" href="/src/index.css?v=unified-desktop-logo" />
     <link rel="stylesheet" href="/admin.css" />
     <script>
-      window.PORTFOLIO_API_URL = window.PORTFOLIO_API_URL || "http://127.0.0.1:8000";
+      window.PORTFOLIO_API_URL =
+        window.PORTFOLIO_API_URL ||
+        (["localhost", "127.0.0.1"].includes(window.location.hostname)
+          ? "http://127.0.0.1:8000"
+          : window.location.origin);
     </script>
     <script src="/admin.js?v=20261008-2" defer></script>
   </head>

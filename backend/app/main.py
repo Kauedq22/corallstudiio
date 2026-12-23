@@ -216,3 +216,7 @@ async def upload_media(
         content_type=content_type,
         size=len(content),
     )
+
+
+frontend_path = Path(__file__).resolve().parents[2]
+app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")

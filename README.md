@@ -84,3 +84,24 @@ Abra `http://127.0.0.1:5173/admin.html` para entrar e gerenciar publicações. A
 Se alterar `MEDIA_DIR` em `backend/.env`, reinicie a API para carregar o novo caminho. O diretório padrão `~/.coral/media` fica fora da pasta servida pelo frontend, evitando que um upload acione a atualização automática do Live Server.
 
 Para adicionar uma imagem, crie/abra um bloco **Imagem**, clique em **Escolher imagem** e selecione JPG, PNG, WebP ou GIF de até 10 MB. A prévia aparece após o upload; salve ou publique o post para persistir a referência ao arquivo.
+
+## Publicação em hospedagem
+
+O projeto já possui `requirements.txt` na raiz e um `Procfile` para iniciar o FastAPI:
+
+```text
+uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+```
+
+Configure estas variáveis de ambiente no provedor de hospedagem:
+
+- `DATABASE_URL`: URL completa do banco MySQL/MariaDB remoto.
+- `SECRET_KEY`: valor aleatório com pelo menos 32 caracteres.
+- `ACCESS_TOKEN_EXPIRE_MINUTES`: opcional; padrão `60`.
+- `CORS_ORIGINS`: origem do site, por exemplo `https://seudominio.com`.
+- `MEDIA_DIR`: diretório persistente para uploads.
+- `MAX_UPLOAD_SIZE_MB`: opcional; padrão `10`.
+
+Importe `database/schema.sql` no banco remoto antes da primeira execução e crie o administrador com `python -m scripts.create_admin` executado dentro da pasta `backend`.
+
+Como o backend serve também os arquivos estáticos da raiz do projeto, em produção o frontend pode acessar a API pela mesma origem. Em ambiente local, ele continua usando `http://127.0.0.1:8000`.
