@@ -445,7 +445,7 @@ p {
 .scroll-indicator i {
   width: 25px;
   height: 39px;
-  border: 1px solid #523223;
+  border: 1px solid #f0dace;
   border-radius: 20px;
 }
 
@@ -455,7 +455,7 @@ p {
   height: 5px;
   margin: 8px auto;
   border-radius: 50%;
-  background: #523223;
+  background: #f0dace;
   content: '';
   animation: bounce 1.8s infinite;
 }
