@@ -1258,6 +1258,19 @@ footer .brand-name {
   .site-header {
     min-height: 60px;
     padding: 8px 14px;
+    background: #f0dace;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .site-header .brand {
+    z-index: 24;
+    pointer-events: auto;
+  }
+
+  body.admin-page .site-header .brand,
+  body.admin-page .site-header .brand-logo {
+    pointer-events: auto;
   }
 
   .site-header .brand-logo {
@@ -1986,9 +1999,9 @@ body.admin-page .site-header .brand-logo {
   body.admin-page .site-header .brand {
     position: absolute;
     z-index: 23;
-    left: clamp(32px, 5vw, 80px);
+    left: 50%;
     top: 50%;
-    transform: translateY(-50%);
+    transform: translate(-50%, -50%);
     pointer-events: auto;
   }
 
